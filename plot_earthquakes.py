@@ -85,7 +85,31 @@ def plot_average_magnitude_per_year(earthquakes):
 
 
 def plot_number_per_year(earthquakes):
-    ...
+    
+    """Plot the number of earthquakes recorded per year."""
+
+    earthquake_counts = {}
+
+    for earthquake in earthquakes:
+        year = get_year(earthquake)
+
+        if year not in earthquake_counts:
+            earthquake_counts[year] = 0
+
+        earthquake_counts[year] += 1
+
+    years = sorted(earthquake_counts.keys())
+    counts = [earthquake_counts[year] for year in years]
+
+    plt.plot(years, counts)
+
+    plt.xlabel("Year")
+    plt.ylabel("Number of Earthquakes")
+    plt.title("Number of Earthquakes Per Year")
+
+    plt.savefig("earthquake_frequency_per_year.png")
+    plt.show()
+
 
 
 
